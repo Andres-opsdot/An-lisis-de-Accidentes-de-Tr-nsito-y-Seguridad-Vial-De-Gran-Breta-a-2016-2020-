@@ -1,6 +1,8 @@
+
 # Análisis-de-Accidentes-de-Transito-y-Seguridad-Vial-De-Gran-Breta-a-2016-2020-
+
 **1. Descripción general**
-Este proyecto consiste en el desarrollo de un dashboard interactivo en Power BI enfocado en el análisis de accidentes de tránsito ocurridos en Gran Bretaña durante el periodo 2016–2020.
+Este proyecto consiste en el desarrollo de un dashboard interactivo en Power BI enfocado en el análisis de accidentes de tránsito ocurridos en Reino Unido durante el periodo 2016–2020.
 
 El objetivo principal es transformar grandes volúmenes de información en indicadores y visualizaciones que permitan comprender el comportamiento de los accidentes, identificar patrones temporales y geográficos, analizar la gravedad de los incidentes y estudiar las características de las víctimas y los vehículos involucrados.
 
@@ -130,3 +132,9 @@ La separación de los datos de accidentes, víctimas y vehículos permite estudi
 Más allá de presentar cifras, el propósito es convertir los datos en información útil que permita comprender mejor el comportamiento de los accidentes de tránsito y apoyar futuras investigaciones y decisiones relacionadas con la seguridad vial.
 
 Proyecto desarrollado en Power BI | Análisis de datos | DAX | Visualización y análisis exploratorio.
+
+## Fuente de datos y licencia
+* **Dataset:** UK Road Traffic Data (2016–2020) — STATS19 / UK Department for Transport (DfT).
+* **Origen en Kaggle:** [benjaminfox/uk-road-traffic-data-2016-2020](https://www.kaggle.com/datasets/benjaminfox/uk-road-traffic-data-2016-2020)
+* **Licencia de los datos:** CC BY 4.0 (Creative Commons Attribution 4.0).
+* **Notas:** Los datos originales fueron limpiados en Power Query y modelados en un esquema estrella propio para este dashboard; las medidas DAX y el diseño visual son de autoría propia.
