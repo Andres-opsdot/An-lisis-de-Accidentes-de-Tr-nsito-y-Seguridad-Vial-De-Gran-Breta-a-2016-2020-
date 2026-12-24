@@ -1,0 +1,102 @@
+﻿DEFINE 
+---- MODEL MEASURES BEGIN ----
+MEASURE 'KPI'[Domingo] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[day_of_week] = 1)
+MEASURE 'KPI'[Jueves] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[day_of_week] = 5)
+MEASURE 'KPI'[Lunes] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[day_of_week] = 2)
+MEASURE 'KPI'[Martes] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[day_of_week] = 3)
+MEASURE 'KPI'[Miercoles] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[day_of_week] = 4)
+MEASURE 'KPI'[PctConductoresHombres] = 
+DIVIDE(
+    [ConductorsHombres],
+    [ConductorsHombres] + [ConductoresMujeres],
+    0
+)
+MEASURE 'KPI'[PctConductoresMujeres] = 
+DIVIDE(
+    [ConductoresMujeres],
+    [ConductorsHombres] + [ConductoresMujeres],
+    0
+)
+MEASURE 'KPI'[PorcentajeInlocalizado] = divide([Inlocalizado], [AreaUrbana]+[AreaRural]+[Inlocalizado])
+MEASURE 'KPI'[PorcentajeRural] = divide([AreaRural], [AreaUrbana]+[AreaRural]+[Inlocalizado])
+MEASURE 'KPI'[PorcentajeUrbano] = divide([AreaUrbana], [AreaUrbana]+[AreaRural]+[Inlocalizado])
+MEASURE 'KPI'[Sábado] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[day_of_week] = 7)
+MEASURE 'KPI'[Viernes] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[day_of_week] = 6)
+MEASURE MedidaCompartida[AreaRural] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[urban_or_rural_area] = 2)
+MEASURE MedidaCompartida[AreaUrbana] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[urban_or_rural_area] = 1)
+MEASURE MedidaCompartida[DespejadoConVientosFuertes] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[weather_conditions] = 4)
+MEASURE MedidaCompartida[DespejadoSinVientosFuertes] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[weather_conditions] = 1)
+MEASURE MedidaCompartida[Inlocalizado] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[urban_or_rural_area] = 3)
+MEASURE MedidaCompartida[LloviendoConVientosFuertes] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[weather_conditions] = 5)
+MEASURE MedidaCompartida[LloviendoSinVientosFuerte] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[weather_conditions] = 2)
+MEASURE MedidaCompartida[Neblina o Niebla] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[weather_conditions] = 7)
+MEASURE MedidaCompartida[NevandoConVientosFuertes] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[weather_conditions] = 6)
+MEASURE MedidaCompartida[NevandoSinVientosFuertes] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[weather_conditions] = 3)
+MEASURE MedidaCompartida[NoSeConoceCondiciónDeClima] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[weather_conditions] = 9)
+MEASURE MedidaCompartida[OtraCondiciónDeClima] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[weather_conditions] = 8)
+MEASURE MedidaCompartida[SinDatoDeArea] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[urban_or_rural_area] = -1)
+MEASURE MedidaCompartida[SinDatoDeClima] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'), 'dft_road_casualty_statistics_accident_last_5_years__2'[weather_conditions] = -1)
+MEASURE 'MedidasAccidentes/Victimas'[AccidentesGraves] = 
+CALCULATE(
+    COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'),
+    'dft_road_casualty_statistics_accident_last_5_years__2'[accident_severity] = 2
+)
+MEASURE 'MedidasAccidentes/Victimas'[AccidentesLeves] = 
+CALCULATE(
+    COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'),
+    'dft_road_casualty_statistics_accident_last_5_years__2'[accident_severity] = 3
+)
+MEASURE 'MedidasAccidentes/Victimas'[AccidentesMortales] = 
+CALCULATE(
+    COUNTROWS('dft_road_casualty_statistics_accident_last_5_years__2'),
+    'dft_road_casualty_statistics_accident_last_5_years__2'[accident_severity] = 1
+)
+MEASURE 'MedidasAccidentes/Victimas'[EdadPromedioDeVictimas] = AVERAGE(dft_road_casualty_statistics_casualty_last_5_years[age_of_casualty])
+MEASURE 'MedidasAccidentes/Victimas'[TotalDeAccidentes] = COUNTROWS(dft_road_casualty_statistics_accident_last_5_years__2)
+MEASURE 'MedidasAccidentes/Victimas'[TotalDeVictimas] = COUNTROWS(dft_road_casualty_statistics_casualty_last_5_years)
+MEASURE 'MedidasAccidentes/Victimas'[VictimasGraves] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_casualty_last_5_years'), 'dft_road_casualty_statistics_casualty_last_5_years'[casualty_severity] = 2)
+MEASURE 'MedidasAccidentes/Victimas'[VictimasHombres] = CALCULATE(COUNTROWS(dft_road_casualty_statistics_casualty_last_5_years),dft_road_casualty_statistics_casualty_last_5_years[sex_of_casualty] = 1)
+MEASURE 'MedidasAccidentes/Victimas'[VictimasLeves] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_casualty_last_5_years'), 'dft_road_casualty_statistics_casualty_last_5_years'[casualty_severity] = 3)
+MEASURE 'MedidasAccidentes/Victimas'[VictimasMortales] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_casualty_last_5_years'), 'dft_road_casualty_statistics_casualty_last_5_years'[casualty_severity] = 1)
+MEASURE 'MedidasAccidentes/Victimas'[VictimasMujeres] = CALCULATE(COUNTROWS(dft_road_casualty_statistics_casualty_last_5_years),dft_road_casualty_statistics_casualty_last_5_years[sex_of_casualty] = 2)
+MEASURE MedidasVehiculos[AccidentesVehicularesGraves] = CALCULATE(DISTINCTCOUNT('dft_road_casualty_statistics_vehicle_last_5_years'[accident_index]), 'dft_road_casualty_statistics_accident_last_5_years__2'[accident_severity] = 2)
+MEASURE MedidasVehiculos[AccidentesVehicularesLeves] = CALCULATE(DISTINCTCOUNT('dft_road_casualty_statistics_vehicle_last_5_years'[accident_index]), 'dft_road_casualty_statistics_accident_last_5_years__2'[accident_severity] = 3)
+MEASURE MedidasVehiculos[AccidentesVehicularesMortales] = CALCULATE(DISTINCTCOUNT('dft_road_casualty_statistics_vehicle_last_5_years'[accident_index]), 'dft_road_casualty_statistics_accident_last_5_years__2'[accident_severity] = 1)
+MEASURE MedidasVehiculos[Bicicleta] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 1)
+MEASURE MedidasVehiculos[Bus Grande (mas de 17 pasajeros)] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 11)
+MEASURE MedidasVehiculos[Carro] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'),'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 9)
+MEASURE MedidasVehiculos[Carros (Excluyendo los de alquiler privado)(1979-2004)] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 109)
+MEASURE MedidasVehiculos[ConductoresMujeres] = calculate(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[sex_of_driver] = 2)
+MEASURE MedidasVehiculos[ConductorsHombres] = calculate(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[sex_of_driver] = 1)
+MEASURE MedidasVehiculos[DatoPerdidoDeCarro] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = -1)
+MEASURE MedidasVehiculos[EdadPromedioDeConductores] = AVERAGE(dft_road_casualty_statistics_vehicle_last_5_years[age_of_driver])
+MEASURE MedidasVehiculos[Mercancia de 7 toneladas y Más] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 21)
+MEASURE MedidasVehiculos[Mercancías de más de 3,5 t y menos de 7,5 t] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 20)
+MEASURE MedidasVehiculos[Mercancías de más de 3,5 toneladas (1979-1998)] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 113)
+MEASURE MedidasVehiculos[MiniBus (8 a 16 asientos)] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 10)
+MEASURE MedidasVehiculos[MiniBus(Motor de Caravana)(1979-1998)] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 110)
+MEASURE MedidasVehiculos[Montando Caballo] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 16)
+MEASURE MedidasVehiculos[Motocicleta (1979-1998)] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 104)
+MEASURE MedidasVehiculos[Motocicleta (no se conoce el cc)] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 97)
+MEASURE MedidasVehiculos[Motocicleta 125cc] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 3)
+MEASURE MedidasVehiculos[Motocicleta 50cc] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 2)
+MEASURE MedidasVehiculos[Motocicleta Combinación (1979-1998)] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 105)
+MEASURE MedidasVehiculos[Motocicleta de más de 125cc y hasta 500cc] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 4)
+MEASURE MedidasVehiculos[Motocicleta Eléctrica] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 23)
+MEASURE MedidasVehiculos[Motocicleta mas de 500cc] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 5)
+MEASURE MedidasVehiculos[Motocicleta Scooter (1979-1998)] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 103)
+MEASURE MedidasVehiculos[Motoclicleta mayor de 125cc (1999-2004)] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 106)
+MEASURE MedidasVehiculos[Otro Vehiculo] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 90)
+MEASURE MedidasVehiculos[Scooter] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 22)
+MEASURE MedidasVehiculos[Taxi] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 8)
+MEASURE MedidasVehiculos[Taxi (Exluyendo carros de alquiler privado)(1979-2004)] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 108)
+MEASURE MedidasVehiculos[Tipo de vehículo desconocido (solo autopresentación)] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 99)
+MEASURE MedidasVehiculos[TotalAccidentesVehiculares] = 
+DISTINCTCOUNT('dft_road_casualty_statistics_vehicle_last_5_years'[accident_index])
+MEASURE MedidasVehiculos[Tranvía] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 18)
+MEASURE MedidasVehiculos[Van] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 19)
+MEASURE MedidasVehiculos[Vehiculo de agricultura] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 17)
+MEASURE MedidasVehiculos[Vehículo de mercancías (peso desconocido)] = CALCULATE(COUNTROWS('dft_road_casualty_statistics_vehicle_last_5_years'), 'dft_road_casualty_statistics_vehicle_last_5_years'[vehicle_type] = 98)
+MEASURE MedidasVehiculos[VelocidadPromedio] = AVERAGE(dft_road_casualty_statistics_accident_last_5_years__2[speed_limit])
+---- MODEL MEASURES END ----
+
